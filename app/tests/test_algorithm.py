@@ -1,46 +1,67 @@
+# -*- coding: utf-8 -*-
+
+# Application imports
 from algorithm import calculate_change
 
-# Exactly 1 of everything
-expected = {1.0: 1, 0.5: 1, 0.25: 1, 0.1: 1, 0.05: 1, 0.01: 1}
-result = calculate_change(1.91)
-assert expected == result
 
+class TestAlgorithm:
+    def exactly_1_of_everything(self):
+        """
+        This test is critical to ensure we don't run into the Python precision
+        issue. Without it, the penny is lost and only 1.90 is returned
+        """
+        # Setup
+        expected = {1.0: 1, 0.5: 1, 0.25: 1, 0.1: 1, 0.05: 1, 0.01: 1}
 
-# Nothing given
-expected = {1.0: 0, 0.5: 0, 0.25: 0, 0.1: 0, 0.05: 0, 0.01: 0}
-result = calculate_change(0.00)
-assert expected == result
+        # Calling
+        result = calculate_change(1.91)
 
+        # Testing
+        assert expected == result
 
-# All but N & up
-expected = {1.0: 0, 0.5: 1, 0.25: 1, 0.1: 1, 0.05: 1, 0.01: 1}
-result = calculate_change(0.91)
-assert expected == result
+    def nothing_return(self):
+        """
+        Invalid inputs
+        """
+        # Setup
+        expected = {1.0: 0, 0.5: 0, 0.25: 0, 0.1: 0, 0.05: 0, 0.01: 0}
+        inputs = (0.00, -1.91, "asdfas", "¯\_(ツ)_/¯")  # noqa: W605
 
-expected = {1.0: 0, 0.5: 0, 0.25: 1, 0.1: 1, 0.05: 1, 0.01: 1}
-result = calculate_change(0.41)
-assert expected == result
+        # Calling & Testing
+        for value in inputs:
+            result = calculate_change(value)
+            assert expected == result
 
-expected = {1.0: 0, 0.5: 0, 0.25: 0, 0.1: 1, 0.05: 1, 0.01: 1}
-result = calculate_change(0.16)
-assert expected == result
+    def all_but_nth_coin_and_up(self):
+        """
+        One of each coin up to N coin
+        """
+        # Setup
+        input_and_expecteds = (
+            (0.91, {1.0: 0, 0.5: 1, 0.25: 1, 0.1: 1, 0.05: 1, 0.01: 1}),
+            (0.41, {1.0: 0, 0.5: 0, 0.25: 1, 0.1: 1, 0.05: 1, 0.01: 1}),
+            (0.16, {1.0: 0, 0.5: 0, 0.25: 0, 0.1: 1, 0.05: 1, 0.01: 1}),
+            (0.06, {1.0: 0, 0.5: 0, 0.25: 0, 0.1: 0, 0.05: 1, 0.01: 1}),
+            (0.01, {1.0: 0, 0.5: 0, 0.25: 0, 0.1: 0, 0.05: 0, 0.01: 1}),
+        )
 
-expected = {1.0: 0, 0.5: 0, 0.25: 0, 0.1: 0, 0.05: 1, 0.01: 1}
-result = calculate_change(0.06)
-assert expected == result
+        # Calling & Testing
+        for value, expected in input_and_expecteds:
+            result = calculate_change(value)
+            assert expected == result
 
-expected = {1.0: 0, 0.5: 0, 0.25: 0, 0.1: 0, 0.05: 0, 0.01: 1}
-result = calculate_change(0.01)
-assert expected == result
+    def two_of_each_coin_summed(self):
+        """
+        Two of everything summed up but returned in least amount of coin
+        """
+        expected = {1.0: 3, 0.5: 1, 0.25: 1, 0.1: 0, 0.05: 1, 0.01: 2}
+        result = calculate_change(3.82)
+        assert expected == result
 
-
-# Two of everything but in least amount of coin
-expected = {1.0: 3, 0.5: 1, 0.25: 1, 0.1: 0, 0.05: 1, 0.01: 2}
-result = calculate_change(3.82)
-assert expected == result
-
-
-# Nine of everything but in least amount of coin
-expected = {1.0: 17, 0.5: 0, 0.25: 0, 0.1: 1, 0.05: 1, 0.01: 4}
-result = calculate_change(17.19)
-assert expected == result
+    def nine_of_each_coin_summed(self):
+        """
+        Nine of everything summed up but returned in least amount of coin
+        """
+        expected = {1.0: 17, 0.5: 0, 0.25: 0, 0.1: 1, 0.05: 1, 0.01: 4}
+        result = calculate_change(17.19)
+        assert expected == result
