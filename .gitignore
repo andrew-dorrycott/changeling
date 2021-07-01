@@ -132,3 +132,4 @@ dmypy.json
 include/
 bin/
 share/
+pyvenv.cfg
