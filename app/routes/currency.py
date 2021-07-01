@@ -20,7 +20,7 @@ class Currencies(object):
         :returns: Available currencies and what their coin value/name is
         :rtype: json
         """
-        return json.dumps(self.currencies)
+        return json.dumps(list(self.currencies.values()))
 
     @routes.route("/<currency_id>", methods=("GET",))
     def view_one(self, currency_id):
