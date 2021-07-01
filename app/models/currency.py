@@ -1,0 +1,73 @@
+# Standard imports
+import cgi
+import collections
+
+
+class Currency(object):
+    currencies = {
+        1: {
+            "name": "US Dollar",
+            "coins": collections.OrderedDict(
+                (1.00, "Silver-dollar"),
+                (0.50, "Half-dollar"),
+                (0.25, "Quarter"),
+                (0.10, "Dime"),
+                (0.05, "Nickel"),
+                (0.01, "Penny"),
+            ),
+        },
+        2: {
+            "name": "Pound Sterling",
+            "coins": collections.OrderedDict(
+                (2.00, "Two Pounds"),
+                (1.00, "One Pound"),
+                (0.50, "Fifty Pence"),
+                (0.25, "Twenty-five Pence"),
+                (0.20, "Twenty Pence"),
+                (0.10, "Ten Pence"),
+                (0.05, "Five Pence"),
+                (0.02, "Two Pence"),
+                (0.01, "One Pence"),
+            ),
+        },
+        3: {
+            # I give it a solid
+            "name": "5 outta 7",
+            "coins": collections.OrderedDict(
+                (4.48, "7 outta 7"),
+                (2.24, "6 outta 7"),
+                (1.12, "5 outta 7"),
+                (0.56, "4 outta 7"),
+                (0.28, "3 outta 7"),
+                (0.14, "2 outta 7"),
+                (0.07, "1 outta 7"),
+                (0.01, "0 outta 7"),
+            ),
+        },
+    }
+
+    @classmethod
+    def get(cls, currency_id):
+        """
+        Returns a given selected currency's data, otherwise raises an error
+
+        :returns: Currency data
+        :rtype: dict
+        :raises ValueError: When provided currency_id not found
+        """
+        try:
+            currency_id = int(currency_id)
+        except Exception:
+            raise ValueError(
+                "Invalid currency_id input: '{}'".format(
+                    cgi.html.escape(currency_id)
+                )
+            )
+
+        data = cls.currencies.get(currency_id)
+
+        # Nothing found, report the error
+        if data is None:
+            raise ValueError("No current with id: {}".format(currency_id))
+
+        return data
