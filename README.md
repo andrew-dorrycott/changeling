@@ -22,16 +22,16 @@ A little application to calculate change from any given value
 sudo apt install python3-venv
 python3 -m venv .
 source bin/activate
-pip install -r setup/requirements.txt
+pip install -r requirements.txt
 ```
 * For development environment
 ```
-pip install -r setup/requirements.dev.txt
+pip install -r requirements.dev.txt
 ```
 * Configure Flask
 ```
 export FLASK_ENV=dev
-export FLASK_APP=run.py
+export FLASK_APP=app/run.py
 ```
 * Run Flask
 ```
@@ -44,5 +44,5 @@ python3 -m flask run
 * Select the currency you want to get coin in
 * Submit your inquery and watch the money flow
 * Optionally, fire up your favorite request sending app
-* Perform a GET on http://127.0.0.1:5000/v1/currencies/ to get the available currencies
+* Perform a GET on http://127.0.0.1:5000/v1/currency/ to get the available currencies
 * Perform a POST on http://127.0.0.1:5000/v1/exchange/, payload `{"amount": <amount as a float>, "currency": <currency id>}`
