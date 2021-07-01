@@ -1,0 +1,22 @@
+app:
+    name: Changeling
+    host: 0.0.0.0
+    port: 8080
+    debug: true
+    profile: False
+
+logging:
+    version: 1
+    disable_existing_loggers: false
+    formatters:
+        standard:
+            format: "%(asctime)s [%(levelname)s] (%(threadName)s) %(name)s: %(message)s"
+    handlers:
+        default:
+            level: DEBUG
+            class: logging.StreamHandler
+            formatter: standard
+    root:
+        level: DEBUG
+        handlers:
+            - default
