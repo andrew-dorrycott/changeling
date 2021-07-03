@@ -20,6 +20,6 @@ def load_config():
         return yaml.load(_file, Loader=yaml.FullLoader)
 
 
-config = load_config()
-logging.config.dictConfig(config["logging"])
+CONF = load_config()
+logging.config.dictConfig(CONF["logging"])
 LOGGER.debug("Config loaded")
