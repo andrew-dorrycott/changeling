@@ -6,9 +6,6 @@ import routes
 import config
 
 
-app = flask.Flask(
-    config.config["app"]["name"], instance_relative_config=True
-)
-app.config.from_mapping(config.config)
+app = flask.Flask(config.CONF["app"]["name"])
 app.register_blueprint(routes.currency.routes)
 app.register_blueprint(routes.exchange.routes)
