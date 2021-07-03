@@ -7,9 +7,14 @@ A little application to calculate change from any given value
 # Coding Standards
 * Black
 ```
+# Sublime
 {
     "black_line_length": 79,
 }
+```
+```
+# Commandline
+black *.py --line-length 79
 ```
 * Flake8
 
@@ -28,21 +33,23 @@ pip install -r requirements.txt
 ```
 pip install -r requirements.dev.txt
 ```
-* Configure Flask
+* Configure Flask & Run
 ```
 export FLASK_ENV=dev
-export FLASK_APP=app/run.py
+export FLASK_APP=app/app.py
+python3 -m flask run -p 8080
 ```
-* Run Flask
+or
 ```
-python3 -m flask run
+cd app
+python3 run.py
 ```
 
 # Usage
-* From any browser, go to http://127.0.0.1:5000/
+* From any browser, go to http://127.0.0.1:8080/
 * Enter an amount to convert to coin
 * Select the currency you want to get coin in
 * Submit your inquery and watch the money flow
 * Optionally, fire up your favorite request sending app
-* Perform a GET on http://127.0.0.1:5000/v1/currency/ to get the available currencies
-* Perform a POST on http://127.0.0.1:5000/v1/exchange/, payload `{"amount": <amount as a float>, "currency": <currency id>}`
+* Perform a GET on http://127.0.0.1:8080/v1/currency/ to get the available currencies
+* Perform a POST on http://127.0.0.1:8080/v1/exchange/, payload `{"amount": <amount as a float>, "currency": <currency id>}`
