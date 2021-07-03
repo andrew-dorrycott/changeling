@@ -80,3 +80,13 @@ class Currency(object):
             raise ValueError("No current with id: {}".format(currency_id))
 
         return data
+
+    @classmethod
+    def get_all(cls):
+        """
+        Returns all available currencies and their data
+
+        :returns: A list of all currencies
+        :rtype: list(dict)
+        """
+        return list(cls.currencies.values())
