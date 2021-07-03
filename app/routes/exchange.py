@@ -6,7 +6,8 @@ import json
 import flask
 
 # Application imports
-import app
+import lib
+import routes
 
 
 routes = flask.Blueprint("exchange", __name__, url_prefix="/v1/exchange")
@@ -35,6 +36,6 @@ class Exchange(object):
                 )
             )
 
-        currency = app.routes.currencies.Currencies.get(currency_id)
+        currency = routes.currencies.Currencies.get(currency_id)
 
-        return json.dumps(app.lib.funcs.calculate_change(amount, currency))
+        return json.dumps(lib.funcs.calculate_change(amount, currency))

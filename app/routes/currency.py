@@ -5,7 +5,7 @@ import json
 import flask
 
 # Application imports
-import app
+import models
 
 
 routes = flask.Blueprint("currency", __name__, url_prefix="/v1/currency")
@@ -30,4 +30,4 @@ class Currencies(object):
         :returns: Specific currency's coin value/name data
         :rtype: json
         """
-        return json.dumps(app.models.currency.Currency.get(currency_id))
+        return json.dumps(models.currency.Currency.get(currency_id))

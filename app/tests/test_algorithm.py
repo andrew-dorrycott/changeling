@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 
 # Application imports
-import app
+import lib
 
 
 class TestAlgorithm:
     def setup(self):
-        self.base_currency = app.lib.models.currency.Currency.get(1)
+        self.base_currency = lib.models.currency.Currency.get(1)
 
     def exactly_1_of_everything(self):
         """
@@ -17,7 +17,7 @@ class TestAlgorithm:
         expected = {1.0: 1, 0.5: 1, 0.25: 1, 0.1: 1, 0.05: 1, 0.01: 1}
 
         # Calling
-        result = app.lib.funcs.calculate_change(
+        result = lib.funcs.calculate_change(
             ammount=1.91, currency=self.base_currency
         )
 
@@ -34,7 +34,7 @@ class TestAlgorithm:
 
         # Calling & Testing
         for value in inputs:
-            result = app.lib.funcs.calculate_change(ammount=value)
+            result = lib.funcs.calculate_change(ammount=value)
             assert expected == result
 
     def all_but_nth_coin_and_up(self):
@@ -52,7 +52,7 @@ class TestAlgorithm:
 
         # Calling & Testing
         for value, expected in input_and_expecteds:
-            result = app.lib.funcs.calculate_change(
+            result = lib.funcs.calculate_change(
                 ammount=value, currency=self.base_currency
             )
             assert expected == result
@@ -62,7 +62,7 @@ class TestAlgorithm:
         Two of everything summed up but returned in least amount of coin
         """
         expected = {1.0: 3, 0.5: 1, 0.25: 1, 0.1: 0, 0.05: 1, 0.01: 2}
-        result = app.lib.funcs.calculate_change(
+        result = lib.funcs.calculate_change(
             ammount=3.82, currency=self.base_currency
         )
         assert expected == result
@@ -72,7 +72,7 @@ class TestAlgorithm:
         Nine of everything summed up but returned in least amount of coin
         """
         expected = {1.0: 17, 0.5: 0, 0.25: 0, 0.1: 1, 0.05: 1, 0.01: 4}
-        result = app.lib.funcs.calculate_change(
+        result = lib.funcs.calculate_change(
             ammount=17.19, currency=self.base_currency
         )
         assert expected == result
