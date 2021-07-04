@@ -32,17 +32,36 @@ class TestAlgorithm:
         # Testing
         assert expected == result
 
-    def test_nothing_return(self):
+    def test_no_currency(self):
         """
         Invalid inputs
         """
         # Setup
         expected = collections.OrderedDict()
-        inputs = (0.00, -1.91, "asdfas", "¯\\_(ツ)_/¯")
+
+        # Calling
+        result = lib.funcs.calculate_change()
+
+        # Testing
+        assert expected == result
+
+    def test_nothing_return(self):
+        """
+        Invalid inputs
+        """
+        # Setup
+        expected_coin = {1.0: 0, 0.5: 0, 0.25: 0, 0.1: 0, 0.05: 0, 0.01: 0}
+        expected = collections.OrderedDict(
+            (self.base_currency["coins"][key], value)
+            for key, value in expected_coin.items()
+        )
+        inputs = (0.00, -1.91, -1)
 
         # Calling & Testing
         for value in inputs:
-            result = lib.funcs.calculate_change(amount=value)
+            result = lib.funcs.calculate_change(
+                amount=value, currency=self.base_currency
+            )
             assert expected == result
 
     def test_all_but_nth_coin_and_up(self):
