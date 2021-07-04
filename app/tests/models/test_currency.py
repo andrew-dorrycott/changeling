@@ -27,3 +27,13 @@ class TestCurrency:
         # Calling & Testing
         with pytest.raises(ValueError):
             models.currency.Currency.get(-1)
+
+    def test_get_all(self):
+        """
+        Item not found
+        """
+        # Calling
+        results = models.currency.Currency.get_all()
+
+        # Testing
+        assert isinstance(results, list)
