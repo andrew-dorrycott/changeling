@@ -7,7 +7,7 @@ def calculate_change(amount=0.00, currency=None):
     Takes in any amount and converts it to its change equivalent
 
     :param amount: Amount of money to convert to change
-    :type amount: float
+    :type amount: float or int
     :param currency: Currency & its values selected
     :type currency: dict
     :returns: Minimum coin required to create change
