@@ -46,9 +46,10 @@ pip install -r requirements.dev.txt
 ```
 * Run the tests
 ```
+cd app
 python3 -m pytest tests/*
 # For coverage report
-python3 -m pytest tests/* --cov app
+python3 -m pytest tests/* --cov .
 ```
 
 # Usage
