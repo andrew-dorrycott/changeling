@@ -29,10 +29,6 @@ python3 -m venv .
 source bin/activate
 pip install -r requirements.txt
 ```
-* For development environment
-```
-pip install -r requirements.dev.txt
-```
 * Configure Flask & Run
 ```
 export FLASK_ENV=dev
@@ -43,6 +39,14 @@ or
 ```
 cd app
 python3 run.py
+```
+* For development and testing
+```
+pip install -r requirements.dev.txt
+```
+* Run the tests
+```
+python3 -m pytest tests/*
 ```
 
 # Usage
