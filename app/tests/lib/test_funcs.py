@@ -8,7 +8,7 @@ import lib
 import models
 
 
-class TestAlgorithm:
+class TestFuncs:
     def setup(self):
         self.base_currency = models.currency.Currency.get(1)
 
