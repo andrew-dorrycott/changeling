@@ -11,37 +11,50 @@ class CurrencyDropDown extends React.Component {
     // Couldn't get React's request to import without erroring
     var request = new XMLHttpRequest();
 
-    request.open("GET", "/v1/currency");
+    request.open("GET", "/v1/currency/");
     request.setRequestHeader("Accept", "application/json")
 
     request.onload = () => {
       if (request.status >= 200 && request.status < 400) {
-        this.state.results = JSON.parse(request.responseText);
+        this.setState({results: JSON.parse(request.responseText)});
       } else {
-        this.state.error = "Something broke";
+        this.setState({error: request.responseText});
       }
     };
 
     request.onerror = () => {
-      this.state.error = "Total implosion";
+      this.setState({error: "Total implosion"});
     };
 
     request.send();
   }
 
   render() {
-    if (this.state.results) {
+    const {error, clicked, results, amount} = this.state;
+
+    if (results == null) {
       return "Loading...";
     }
 
-    // return React.createElement(
-    //   "select",
-    //   {},
-    //   ""
-    // );
+    if (results) {
+      var output = React.createElement(
+        "select",
+        {id: "currency_selector"},
+        results.map(function (item) {
+          return React.createElement(
+            "option", {value: item["id"], key: item["id"]}, item["name"]
+          );
+        })
+      );
+
+      return output;
+    }
+    else if (error) {
+      return error;
+    }
   }
 }
 
 ReactDOM.render(
-  React.createElement(CurrencyDropDown), document.querySelector("#calculate")
+  React.createElement(CurrencyDropDown), document.querySelector("#currency")
 );

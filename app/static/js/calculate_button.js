@@ -13,7 +13,7 @@ class CalculateButton extends React.Component {
     // Couldn't get React's request to import without erroring
     var request = new XMLHttpRequest();
 
-    request.open("POST", "/v1/exchange");
+    request.open("POST", "/v1/exchange/");
     request.setRequestHeader("Accept", "application/json")
     request.setRequestHeader("Content-Type", "application/json")
 
@@ -21,28 +21,43 @@ class CalculateButton extends React.Component {
       if (request.status >= 200 && request.status < 400) {
         this.state.results = JSON.parse(request.responseText);
       } else {
-        this.state.error = "Something broke";
+        this.state.error = request.responseText;
       }
-      this.setState({ clicked: false });
+      this.setState({clicked: false});
     };
 
     request.onerror = () => {
       this.state.error = "Total implosion";
-      this.setState({ clicked: false });
+      this.setState({clicked: false});
     };
 
-    request.send('{"amount":1.91,"currency":1}');
+    this.state.results = null;
+    this.state.error = null;
+    this.state.amount = document.querySelector("#amount").value;
+    var currency_id = document.querySelector("#currency_selector").value;
+
+    request.send(
+      JSON.stringify({"amount": this.state.amount, "currency": currency_id})
+    );
   }
 
   render() {
-    const { error, clicked, results, amount } = this.state;
+    const {error, clicked, results, amount} = this.state;
 
+    var result_spot = document.querySelector("#results");
     if (results) {
       var output = "For " + amount + ", you get the following coin:"
       for (var key in results) {
-        output = output + "<br\>" + results[key] + "x " + key;
+        output = output
+          + "<br/>"
+          + results[key]
+          + "x "
+          + key;
       }
-      ReactDOM.render(output, document.querySelector("#results"));
+      result_spot.innerHTML = output;
+    }
+    else if (error) {
+      result_spot.innerHTML = error;
     }
 
     var button_message = "Get Coin";
@@ -57,7 +72,7 @@ class CalculateButton extends React.Component {
       "button",
       {
           onClick: () => {
-            this.setState({ clicked: true });
+            this.setState({clicked: true});
             this.exchange();
           }
       },
