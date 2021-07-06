@@ -31,7 +31,7 @@ pip install -r requirements.txt
 ```
 * Configure Flask & Run
 ```
-export FLASK_ENV=dev
+export FLASK_ENV=development
 export FLASK_APP=app/app.py
 python3 -m flask run -p 8080
 ```
