@@ -18,7 +18,7 @@ class CurrencyDropDown extends React.Component {
       if (request.status >= 200 && request.status < 400) {
         this.setState({results: JSON.parse(request.responseText)});
       } else {
-        this.setState({error: request.responseText});
+        this.setState({error: JSON.parse(request.responseText)["error"]});
       }
     };
 

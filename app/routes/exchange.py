@@ -1,7 +1,3 @@
-# Standard imports
-import cgi
-import json
-
 # Third party imports
 import flask
 
@@ -14,6 +10,7 @@ routes = flask.Blueprint("exchange", __name__, url_prefix="/v1/exchange")
 
 
 @routes.route("/", methods=("POST",))
+@lib.funcs.handle_api()
 def exchange():
     """
     API endpoint for performing exchanges with a selected currency for a
@@ -29,10 +26,10 @@ def exchange():
     try:
         amount = float(amount)
     except Exception:
-        raise ValueError(
-            "Invalid input for amount: '{}'".format(cgi.html.escape(amount))
+        raise lib.exc.InvalidInput(
+            "Invalid input for amount: '{}'".format(amount)
         )
 
     currency = models.currency.Currency.get(currency_id)
 
-    return json.dumps(lib.funcs.calculate_change(amount, currency))
+    return lib.funcs.calculate_change(amount, currency)

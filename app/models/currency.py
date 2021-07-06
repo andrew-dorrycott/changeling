@@ -1,6 +1,8 @@
 # Standard imports
-import cgi
 import collections
+
+# Application imports
+import lib
 
 
 class Currency(object):
@@ -67,17 +69,17 @@ class Currency(object):
         try:
             currency_id = int(currency_id)
         except Exception:
-            raise ValueError(
-                "Invalid currency_id input: '{}'".format(
-                    cgi.html.escape(currency_id)
-                )
+            raise lib.exc.InvalidInput(
+                "Invalid currency id: '{}'".format(currency_id)
             )
 
         data = cls.currencies.get(currency_id)
 
         # Nothing found, report the error
         if data is None:
-            raise ValueError("No current with id: {}".format(currency_id))
+            raise lib.exc.NotFound(
+                "No currency with id: {}".format(currency_id)
+            )
 
         return data
 

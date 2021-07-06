@@ -21,7 +21,7 @@ class CalculateButton extends React.Component {
       if (request.status >= 200 && request.status < 400) {
         this.state.results = JSON.parse(request.responseText);
       } else {
-        this.state.error = request.responseText;
+        this.state.error = JSON.parse(request.responseText)["error"];
       }
       this.setState({clicked: false});
     };
