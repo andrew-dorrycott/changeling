@@ -40,7 +40,8 @@ or
 cd app
 python3 run.py
 ```
-* For development and testing
+# Development & Testing
+* Pip install
 ```
 pip install -r requirements.dev.txt
 ```
