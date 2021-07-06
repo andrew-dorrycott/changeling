@@ -4,12 +4,12 @@
   <title>Changeling</title>
   <link rel="shortcut icon" href="{{ url_for('static', filename='img/favicon.png') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/view.css') }}">
-  {% if config.debug %}
-    <script src="https://unpkg.com/react@17.0.2/umd/react.development.js" crossorigin></script>
-    <script src="https://unpkg.com/react-dom@17.0.2/umd/react-dom.development.js" crossorigin></script>
+  {% if config.DEBUG %}
+  <script src="https://unpkg.com/react@17.0.2/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@17.0.2/umd/react-dom.development.js" crossorigin></script>
   {% else %}
-    <script src="https://unpkg.com/react@17.0.2/umd/react.production.min.js" crossorigin></script>
-    <script src="https://unpkg.com/react-dom@17.0.2/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react@17.0.2/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@17.0.2/umd/react-dom.production.min.js" crossorigin></script>
   {% endif %}
 </head>
 <body>
@@ -43,6 +43,7 @@
       </td>
     </tr>
   </table>
+  <script src="{{ url_for('static', filename='js/currency_dropdown.js') }}"></script>
   <script src="{{ url_for('static', filename='js/calculate_button.js') }}"></script>
 </body>
 </html>
