@@ -1,61 +1,22 @@
 # Standard imports
 import collections
 
+# Third party imports
+import sqlalchemy
+
 # Application imports
+from . import database
 import lib
 
 
-class Currency(object):
-    currencies = {
-        1: {
-            "id": 1,
-            "name": "US Dollar",
-            "coins": collections.OrderedDict(
-                (
-                    (1.00, "Silver-dollar"),
-                    (0.50, "Half-dollar"),
-                    (0.25, "Quarter"),
-                    (0.10, "Dime"),
-                    (0.05, "Nickel"),
-                    (0.01, "Penny"),
-                )
-            ),
-        },
-        2: {
-            "id": 2,
-            "name": "Pound Sterling",
-            "coins": collections.OrderedDict(
-                (
-                    (2.00, "Two Pounds"),
-                    (1.00, "One Pound"),
-                    (0.50, "Fifty Pence"),
-                    (0.25, "Twenty-five Pence"),
-                    (0.20, "Twenty Pence"),
-                    (0.10, "Ten Pence"),
-                    (0.05, "Five Pence"),
-                    (0.02, "Two Pence"),
-                    (0.01, "One Pence"),
-                )
-            ),
-        },
-        3: {
-            "id": 3,
-            # I give it a solid
-            "name": "5 outta 7",
-            "coins": collections.OrderedDict(
-                (
-                    (4.48, "7 outta 7"),
-                    (2.24, "6 outta 7"),
-                    (1.12, "5 outta 7"),
-                    (0.56, "4 outta 7"),
-                    (0.28, "3 outta 7"),
-                    (0.14, "2 outta 7"),
-                    (0.07, "1 outta 7"),
-                    (0.01, "0 outta 7"),
-                )
-            ),
-        },
-    }
+class Currency(database.BASE):
+    __tablename__ = "currencies"
+
+    # Due to the complexities of Composite Foreign keys in SQLAlchemy a
+    # traditional single id primary_key column will be used
+    id = sqlalchemy.Column(sqlalchemy.Integer, primary_key=True)
+    name = sqlalchemy.Column(sqlalchemy.String)
+    coins = sqlalchemy.Column(sqlalchemy.JSON)
 
     @classmethod
     def get(cls, currency_id):
@@ -73,15 +34,24 @@ class Currency(object):
                 "Invalid currency id: '{}'".format(currency_id)
             )
 
-        data = cls.currencies.get(currency_id)
+        currency = (
+            database.SESSION.query(cls).filter(cls.id == currency_id).first()
+        )
 
         # Nothing found, report the error
-        if data is None:
+        if currency is None:
             raise lib.exc.NotFound(
                 "No currency with id: {}".format(currency_id)
             )
 
-        return data
+        return {
+            "id": currency.id,
+            "name": currency.name,
+            "coins": collections.OrderedDict(
+                (float(key), value)
+                for key, value in currency.coins.items()
+            ),
+        }
 
     @classmethod
     def get_all(cls):
@@ -91,4 +61,17 @@ class Currency(object):
         :returns: A list of all currencies
         :rtype: list(dict)
         """
-        return list(cls.currencies.values())
+        results = []
+        for currency in database.SESSION.query(cls).all():
+            results.append(
+                {
+                    "id": currency.id,
+                    "name": currency.name,
+                    "coins": collections.OrderedDict(
+                        (float(key), value)
+                        for key, value in currency.coins.items()
+                    ),
+                }
+            )
+
+        return results

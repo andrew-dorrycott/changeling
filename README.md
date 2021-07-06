@@ -3,6 +3,7 @@ A little application to calculate change from any given value
 
 # Requirements
 * Python 3.8+
+* postgresql
 
 # Coding Standards
 * Black
@@ -29,7 +30,21 @@ python3 -m venv .
 source bin/activate
 pip install -r requirements.txt
 ```
-* Configure Flask & Run
+* Setup DB
+```
+sudo su - postgres
+psql
+CREATE DATABASE <dbname>;
+CREATE USER <username>;
+\password <username>
+
+CREATE ROLE readwrite LOGIN;
+GRANT CONNECT ON DATABASE <dbname> TO readwrite;
+GRANT USAGE ON SCHEMA public TO readwrite;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO readwrite;
+GRANT readwrite TO <username>;
+```
+* Configure Flask & Run (Sets up tables)
 ```
 export FLASK_ENV=development
 export FLASK_APP=app/app.py
@@ -39,6 +54,10 @@ or
 ```
 cd app
 python3 run.py
+```
+* Insert data
+```
+psql -U <username> -d <dbname> -W -f base.sql
 ```
 # Development & Testing
 * Pip install

@@ -7,6 +7,7 @@ import logging
 
 # Application imports
 from . import exc
+import models
 
 
 LOGGER = logging.getLogger(__name__)
@@ -94,8 +95,10 @@ def handle_api():
                         )
                     )
 
+                models.database.SESSION.commit()
                 return json.dumps(result), status_code, headers
             except Exception as error:
+                models.database.SESSION.rollback()
                 if isinstance(error, exc.APIException) is False:
                     # Unknown error, log it to be handled
                     LOGGER.exception(error)
