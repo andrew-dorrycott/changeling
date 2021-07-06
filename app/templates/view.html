@@ -5,11 +5,11 @@
   <link rel="shortcut icon" href="{{ url_for('static', filename='img/favicon.png') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/view.css') }}">
   {% if config.debug %}
-    <script src="https://unpkg.com/react@17/umd/react.development.js" crossorigin></script>
-    <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react@17.0.2/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@17.0.2/umd/react-dom.development.js" crossorigin></script>
   {% else %}
-    <script src="https://unpkg.com/react@17/umd/react.production.min.js" crossorigin></script>
-    <script src="https://unpkg.com/react-dom@17/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react@17.0.2/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@17.0.2/umd/react-dom.production.min.js" crossorigin></script>
   {% endif %}
 </head>
 <body>
@@ -27,12 +27,8 @@
       </td>
     </tr>
     <tr>
-      <td>
-        <select id="currency" name="currency">
-          <option value=1>Thing</option>
-          <option value=2>Here</option>
-          <option value=3>Other</option>
-        </select>
+      <td id="currency">
+        <!-- Will contain the React component -->
       </td>
       <td>
         <input type="text" id="amount" name="amount" value="0.00">
@@ -43,6 +39,7 @@
     </tr>
     <tr>
       <td colspan="3" id="results">
+        <!-- Will contain the React component -->
       </td>
     </tr>
   </table>
