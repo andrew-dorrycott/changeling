@@ -10,7 +10,7 @@ import models
 
 class TestFuncs:
     def setup(self):
-        self.base_currency = models.currency.Currency.get(1)
+        self.base_currency = models.currency.Currency.get(currency_id=1)
 
     def test_exactly_1_of_everything(self):
         """
@@ -20,7 +20,7 @@ class TestFuncs:
         # Setup
         expected_coin = {1.0: 1, 0.5: 1, 0.25: 1, 0.1: 1, 0.05: 1, 0.01: 1}
         expected = collections.OrderedDict(
-            (self.base_currency["coins"][key], value)
+            (self.base_currency.coins[key], value)
             for key, value in expected_coin.items()
         )
 
@@ -52,7 +52,7 @@ class TestFuncs:
         # Setup
         expected_coin = {1.0: 0, 0.5: 0, 0.25: 0, 0.1: 0, 0.05: 0, 0.01: 0}
         expected = collections.OrderedDict(
-            (self.base_currency["coins"][key], value)
+            (self.base_currency.coins[key], value)
             for key, value in expected_coin.items()
         )
         inputs = (0.00, -1.91, -1)
@@ -80,7 +80,7 @@ class TestFuncs:
         # Calling & Testing
         for value, expected_coin in input_and_expecteds:
             expected = collections.OrderedDict(
-                (self.base_currency["coins"][key], value)
+                (self.base_currency.coins[key], value)
                 for key, value in expected_coin.items()
             )
             result = lib.funcs.calculate_change(
@@ -96,7 +96,7 @@ class TestFuncs:
             {1.0: 3, 0.5: 1, 0.25: 1, 0.1: 0, 0.05: 1, 0.01: 2}
         )
         expected = collections.OrderedDict(
-            (self.base_currency["coins"][key], value)
+            (self.base_currency.coins[key], value)
             for key, value in expected_coin.items()
         )
         result = lib.funcs.calculate_change(
@@ -112,7 +112,7 @@ class TestFuncs:
             {1.0: 17, 0.5: 0, 0.25: 0, 0.1: 1, 0.05: 1, 0.01: 4}
         )
         expected = collections.OrderedDict(
-            (self.base_currency["coins"][key], value)
+            (self.base_currency.coins[key], value)
             for key, value in expected_coin.items()
         )
         result = lib.funcs.calculate_change(

@@ -19,8 +19,8 @@ def calculate_change(amount=0.00, currency=None):
 
     :param amount: Amount of money to convert to change
     :type amount: float or int
-    :param currency: Currency & its values selected
-    :type currency: dict
+    :param currency: Selected Currency
+    :type currency: app.models.currency.CurrencyItem
     :returns: Minimum coin required to create change
     :rtype: collections.OrderedDict
     """
@@ -33,11 +33,10 @@ def calculate_change(amount=0.00, currency=None):
     if amount < 0:
         amount = 0
 
-    coin = currency.get("coins", {})
-    for value, name in coin.items():
-        results[name] = int(amount / value)
+    for coin_value, coin_name in currency.coins.items():
+        results[coin_name] = int(amount / coin_value)
         # Because floating point percision loves to float, Stay on target!
-        amount = round(amount % value, 2)
+        amount = round(amount % coin_value, 2)
 
     return results
 

@@ -10,6 +10,10 @@ import lib
 
 
 class Currency(database.BASE):
+    """
+    Design to be quickly swapped out for DB integration without changing any of
+    the code calling this class
+    """
     __tablename__ = "currencies"
 
     # Due to the complexities of Composite Foreign keys in SQLAlchemy a
@@ -18,6 +22,24 @@ class Currency(database.BASE):
     name = sqlalchemy.Column(sqlalchemy.String)
     coins = sqlalchemy.Column(sqlalchemy.JSON)
 
+    def __init__(self, id, name, coins):
+        self.id = id
+        self.name = name
+        self.coins = coins
+
+    def to_dict(self):
+        """
+        Convert the object to a dict for API output
+
+        :returns: Json-able dict
+        :rtype: dict
+        """
+        return {
+            "id": self.id,
+            "name": self.name,
+            "coins": self.coins
+        }
+
     @classmethod
     def get(cls, currency_id):
         """
@@ -25,7 +47,8 @@ class Currency(database.BASE):
 
         :returns: Currency data
         :rtype: dict
-        :raises ValueError: When provided currency_id not found
+        :raises lib.exc.NotFound: When currency_id is not found
+        :raises lib.exc.InvalidInput: When currency_id is not an int
         """
         try:
             currency_id = int(currency_id)

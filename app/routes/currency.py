@@ -18,7 +18,9 @@ def view_all():
     :returns: Available currencies and what their coin value/name is
     :rtype: json
     """
-    return models.currency.Currency.get_all()
+    return [
+        currency.to_dict() for currency in models.currency.Currency.get_all()
+    ]
 
 
 @routes.route("/<currency_id>", methods=("GET",))
@@ -30,4 +32,4 @@ def view_one(currency_id):
     :returns: Specific currency's coin value/name data
     :rtype: json
     """
-    return models.currency.Currency.get(currency_id)
+    return models.currency.Currency.get(currency_id=currency_id).to_dict()
