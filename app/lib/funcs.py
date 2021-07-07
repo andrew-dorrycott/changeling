@@ -33,10 +33,10 @@ def calculate_change(amount=0.00, currency=None):
         amount = 0
 
     coin = currency.get("coins", {})
-    for value, name in coin.items():
-        results[name] = int(amount / value)
+    for coin_value, coin_name in coin.items():
+        results[coin_name] = int(amount / coin_value)
         # Because floating point percision loves to float, Stay on target!
-        amount = round(amount % value, 2)
+        amount = round(amount % coin_value, 2)
 
     return results
 
