@@ -1,5 +1,6 @@
 # Standard imports
 import collections
+import operator
 
 # Third party imports
 import sqlalchemy
@@ -34,10 +35,16 @@ class Currency(database.BASE):
         :returns: Json-able dict
         :rtype: dict
         """
+        # Ensure they're ordered highest to lowest
+        coins = sorted(
+            [(float(key), value) for key, value in self.coins.items()],
+            key=operator.itemgetter(0),
+            reverse=True  # DESC
+        )
         return {
             "id": self.id,
             "name": self.name,
-            "coins": self.coins
+            "coins": collections.OrderedDict(coins)
         }
 
     @classmethod
@@ -67,14 +74,7 @@ class Currency(database.BASE):
                 "No currency with id: {}".format(currency_id)
             )
 
-        return {
-            "id": currency.id,
-            "name": currency.name,
-            "coins": collections.OrderedDict(
-                (float(key), value)
-                for key, value in currency.coins.items()
-            ),
-        }
+        return currency
 
     @classmethod
     def get_all(cls):
@@ -84,17 +84,4 @@ class Currency(database.BASE):
         :returns: A list of all currencies
         :rtype: list(dict)
         """
-        results = []
-        for currency in database.SESSION.query(cls).all():
-            results.append(
-                {
-                    "id": currency.id,
-                    "name": currency.name,
-                    "coins": collections.OrderedDict(
-                        (float(key), value)
-                        for key, value in currency.coins.items()
-                    ),
-                }
-            )
-
-        return results
+        return database.SESSION.query(cls).all()
