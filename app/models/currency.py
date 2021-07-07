@@ -15,18 +15,14 @@ class Currency(database.BASE):
     Design to be quickly swapped out for DB integration without changing any of
     the code calling this class
     """
+
     __tablename__ = "currencies"
 
     # Due to the complexities of Composite Foreign keys in SQLAlchemy a
     # traditional single id primary_key column will be used
     id = sqlalchemy.Column(sqlalchemy.Integer, primary_key=True)
     name = sqlalchemy.Column(sqlalchemy.String)
-    coins = sqlalchemy.Column(sqlalchemy.JSON)
-
-    def __init__(self, id, name, coins):
-        self.id = id
-        self.name = name
-        self.coins = coins
+    _coins = sqlalchemy.Column("coins", sqlalchemy.JSON)
 
     def to_dict(self):
         """
@@ -35,17 +31,23 @@ class Currency(database.BASE):
         :returns: Json-able dict
         :rtype: dict
         """
-        # Ensure they're ordered highest to lowest
-        coins = sorted(
-            [(float(key), value) for key, value in self.coins.items()],
-            key=operator.itemgetter(0),
-            reverse=True  # DESC
+        return {"id": self.id, "name": self.name, "coins": self.coins}
+
+    @property
+    def coins(self):
+        """
+        Ensures they're ordered highest to lowest
+
+        :returns: OrderedDict of coins in DESC order
+        :rtype: OrderedDict
+        """
+        return collections.OrderedDict(
+            sorted(
+                [(float(key), value) for key, value in self._coins.items()],
+                key=operator.itemgetter(0),
+                reverse=True,  # DESC
+            )
         )
-        return {
-            "id": self.id,
-            "name": self.name,
-            "coins": collections.OrderedDict(coins)
-        }
 
     @classmethod
     def get(cls, currency_id):
