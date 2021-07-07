@@ -5,16 +5,40 @@ import collections
 import lib
 
 
+class CurrencyItem(object):
+    """
+    Fills in the place for a DB record
+    """
+    def __init__(self, id, name, coins):
+        self.id = id
+        self.name = name
+        self.coins = coins
+
+    def to_dict(self):
+        """
+        Convert the object to a dict for API output
+
+        :returns: Json-able dict
+        :rtype: dict
+        """
+        return {
+            "id": self.id,
+            "name": self.name,
+            "coins": self.coins
+        }
+
+
 class Currency(object):
     """
     Design to be quickly swapped out for DB integration without changing any of
     the code calling this class
     """
+
     currencies = {
-        1: {
-            "id": 1,
-            "name": "US Dollar",
-            "coins": collections.OrderedDict(
+        1: CurrencyItem(
+            id=1,
+            name="US Dollar",
+            coins=collections.OrderedDict(
                 (
                     (1.00, "Silver-dollar"),
                     (0.50, "Half-dollar"),
@@ -24,11 +48,11 @@ class Currency(object):
                     (0.01, "Penny"),
                 )
             ),
-        },
-        2: {
-            "id": 2,
-            "name": "Pound Sterling",
-            "coins": collections.OrderedDict(
+        ),
+        2: CurrencyItem(
+            id=2,
+            name="Pound Sterling",
+            coins=collections.OrderedDict(
                 (
                     (2.00, "Two Pounds"),
                     (1.00, "One Pound"),
@@ -41,12 +65,12 @@ class Currency(object):
                     (0.01, "One Pence"),
                 )
             ),
-        },
-        3: {
-            "id": 3,
+        ),
+        3: CurrencyItem(
+            id=3,
             # I give it a solid
-            "name": "5 outta 7",
-            "coins": collections.OrderedDict(
+            name="5 outta 7",
+            coins=collections.OrderedDict(
                 (
                     (4.48, "7 outta 7"),
                     (2.24, "6 outta 7"),
@@ -58,7 +82,7 @@ class Currency(object):
                     (0.01, "0 outta 7"),
                 )
             ),
-        },
+        ),
     }
 
     @classmethod
