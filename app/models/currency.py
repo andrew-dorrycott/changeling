@@ -11,11 +11,6 @@ import lib
 
 
 class Currency(database.BASE):
-    """
-    Design to be quickly swapped out for DB integration without changing any of
-    the code calling this class
-    """
-
     __tablename__ = "currencies"
 
     # Due to the complexities of Composite Foreign keys in SQLAlchemy a
