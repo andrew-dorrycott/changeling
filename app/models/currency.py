@@ -6,6 +6,10 @@ import lib
 
 
 class Currency(object):
+    """
+    Design to be quickly swapped out for DB integration without changing any of
+    the code calling this class
+    """
     currencies = {
         1: {
             "id": 1,
@@ -64,7 +68,8 @@ class Currency(object):
 
         :returns: Currency data
         :rtype: dict
-        :raises ValueError: When provided currency_id not found
+        :raises lib.exc.NotFound: When currency_id is not found
+        :raises lib.exc.InvalidInput: When currency_id is not an int
         """
         try:
             currency_id = int(currency_id)
